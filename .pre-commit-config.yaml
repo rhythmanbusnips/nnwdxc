@@ -1,0 +1,16 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.2
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: quality-gate
+        name: "Quality gate (function length)"
+        entry: uv run python scripts/quality_gate.py --check-functions
+        language: system
+        pass_filenames: false
+        always_run: true

@@ -1,0 +1,27 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+"""Small Step3 value-normalization helpers."""
+
+from __future__ import annotations
+
+import pandas as pd
+
+from utils.env import parse_bool
+
+
+def clean_text(value: object) -> str:
+    if value is None:
+        return ""
+    try:
+        if pd.isna(value):
+            return ""
+    except (TypeError, ValueError):
+        pass
+    return str(value).strip()
+
+
+def coerce_bool_like(value: object) -> bool:
+    if isinstance(value, bool):
+        return value
+    if value is None or (isinstance(value, float) and pd.isna(value)):
+        return False
+    return parse_bool(str(value))
